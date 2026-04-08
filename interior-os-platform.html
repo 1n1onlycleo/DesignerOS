@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpaceSync — Interior Design Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --cream: #f5f0e8;
+    --warm: #c8a96e;
+    --gold: #b8974a;
+    --dust: #e8e0d0;
+    --slate: #2a2a2a;
+    --accent: #8b6914;
+    --glass: rgba(245,240,232,0.06);
+    --border: rgba(200,169,110,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--warm); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    position: fixed; width: 40px; height: 40px;
+    border: 1px solid rgba(200,169,110,0.5); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 28px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 4px; color: var(--warm);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cream); }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    font-weight: 300; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,240,232,0.6); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--warm); }
+  .nav-cta {
+    padding: 12px 28px;
+    border: 1px solid var(--warm); color: var(--warm);
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    background: transparent; cursor: none;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--warm); color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(184,151,74,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(200,169,110,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(139,105,20,0.06) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 60px; max-width: 1400px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif; font-size: 11px;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--warm); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--warm);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 96px); font-weight: 300;
+    line-height: 1.0; letter-spacing: -1px;
+    color: var(--cream);
+  }
+  h1 em {
+    font-style: italic; color: var(--warm);
+    display: block;
+  }
+  .hero-sub {
+    margin-top: 32px; font-size: 16px; font-weight: 300;
+    line-height: 1.8; color: rgba(245,240,232,0.55);
+    max-width: 460px;
+  }
+  .hero-actions {
+    margin-top: 48px; display: flex; gap: 20px; align-items: center;
+  }
+  .btn-primary {
+    padding: 18px 42px; background: var(--warm); color: var(--ink);
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    border: none; cursor: none; text-decoration: none;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-ghost {
+    padding: 18px 42px; border: 1px solid rgba(245,240,232,0.2);
+    color: rgba(245,240,232,0.7);
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    font-weight: 300; letter-spacing: 2px; text-transform: uppercase;
+    background: transparent; cursor: none; text-decoration: none;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--warm); color: var(--warm); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative; height: 620px;
+  }
+  .hero-card {
+    position: absolute;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    border-radius: 2px; overflow: hidden;
+  }
+  .card-main {
+    width: 320px; height: 400px; top: 50px; right: 0;
+    background: linear-gradient(135deg, rgba(200,169,110,0.08), rgba(10,10,10,0.4));
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .card-img-area {
+    flex: 1; background: 
+      linear-gradient(135deg, #1a1510 0%, #2a2018 40%, #1e1a12 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-img-decor {
+    width: 100%; height: 100%; position: absolute;
+    background: 
+      radial-gradient(circle at 30% 40%, rgba(200,169,110,0.2) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(139,105,20,0.15) 0%, transparent 40%);
+  }
+  .room-sketch {
+    width: 220px; height: 220px; position: relative; z-index: 1;
+    opacity: 0.85;
+  }
+  .card-info { padding: 20px; }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 18px;
+    font-weight: 400; color: var(--cream); margin-bottom: 6px;
+  }
+  .card-sub { font-size: 11px; color: var(--warm); letter-spacing: 2px; }
+
+  .card-stats {
+    width: 200px; height: 140px; bottom: 60px; right: 340px;
+    padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.4); }
+  .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--warm); }
+  .stat-desc { font-size: 11px; color: rgba(245,240,232,0.4); }
+
+  .card-activity {
+    width: 260px; top: 0; right: 330px;
+    padding: 20px;
+  }
+  .activity-header { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--warm); margin-bottom: 16px; }
+  .activity-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid rgba(200,169,110,0.1);
+  }
+  .activity-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .activity-dot.green { background: #6bbd7a; }
+  .activity-dot.gold { background: var(--warm); }
+  .activity-dot.blue { background: #6ba3bd; }
+  .activity-text { font-size: 11px; color: rgba(245,240,232,0.6); line-height: 1.4; }
+
+  /* FLOATING ELEMENTS */
+  .float-badge {
+    position: absolute; padding: 10px 16px;
+    background: var(--warm); color: var(--ink);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 500;
+  }
+  .badge-1 { bottom: 100px; left: -10px; animation: floatY 4s ease-in-out infinite; }
+  .badge-2 { top: 20px; left: 60px; animation: floatY 4s ease-in-out infinite 2s; }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 60px;
+    display: flex; align-items: center; gap: 16px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+  }
+  .scroll-line {
+    width: 60px; height: 1px; background: rgba(200,169,110,0.4);
+    position: relative; overflow: hidden;
+  }
+  .scroll-line::after {
+    content: ''; position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: var(--warm);
+    animation: slide 2s ease-in-out infinite;
+  }
+  @keyframes slide { 0% { left: -100%; } 100% { left: 100%; } }
+
+  /* SECTION STYLES */
+  section { padding: 120px 60px; max-width: 1400px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--warm); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 64px); font-weight: 300;
+    color: var(--cream); line-height: 1.1;
+  }
+  h2 em { font-style: italic; color: var(--warm); }
+
+  /* PLAN SECTION */
+  .plan-section { padding: 100px 0; }
+  .plan-section > * { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+  .plan-header { text-align: center; margin-bottom: 80px; }
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    padding: 0 60px;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .plan-card {
+    background: var(--ink); padding: 40px 32px;
+    transition: background 0.4s; position: relative; overflow: hidden;
+  }
+  .plan-card:hover { background: rgba(200,169,110,0.06); }
+  .plan-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--warm), transparent);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .plan-card:hover::before { transform: scaleX(1); }
+  .plan-number {
+    font-family: 'Bebas Neue', sans-serif; font-size: 72px;
+    color: rgba(200,169,110,0.1); line-height: 1;
+    margin-bottom: 20px;
+  }
+  .plan-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+  .plan-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px;
+    font-weight: 600; color: var(--cream); margin-bottom: 12px;
+  }
+  .plan-desc { font-size: 13px; color: rgba(245,240,232,0.5); line-height: 1.7; }
+  .plan-tag {
+    display: inline-block; margin-top: 16px; padding: 4px 12px;
+    border: 1px solid var(--border); font-size: 10px;
+    letter-spacing: 2px; color: var(--warm); text-transform: uppercase;
+  }
+
+  /* FEATURES */
+  .features-wrap {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start; margin-top: 80px;
+  }
+  .feature-list { display: flex; flex-direction: column; gap: 0; }
+  .feature-item {
+    padding: 32px 0; border-bottom: 1px solid var(--border);
+    cursor: none; transition: all 0.3s;
+    display: flex; gap: 24px; align-items: flex-start;
+  }
+  .feature-item:hover .feature-title { color: var(--warm); }
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 13px;
+    color: var(--warm); width: 24px; flex-shrink: 0; padding-top: 2px;
+  }
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px;
+    font-weight: 400; color: var(--cream); transition: color 0.3s;
+    margin-bottom: 8px;
+  }
+  .feature-desc { font-size: 13px; color: rgba(245,240,232,0.45); line-height: 1.7; }
+
+  .feature-visual {
+    position: sticky; top: 100px;
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    height: 560px; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 24px;
+  }
+
+  /* WORKFLOW / AUTOMATION */
+  .workflow-section { background: #050505; padding: 100px 0; }
+  .workflow-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+  .workflow-steps {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 0; margin-top: 80px; position: relative;
+  }
+  .workflow-steps::before {
+    content: ''; position: absolute; top: 36px; left: 10%; right: 10%;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--warm), transparent);
+  }
+  .workflow-step { text-align: center; padding: 0 16px; position: relative; }
+  .step-circle {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 1px solid var(--border); margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink); font-size: 24px;
+    transition: all 0.4s; position: relative; z-index: 1;
+  }
+  .workflow-step:hover .step-circle {
+    border-color: var(--warm);
+    box-shadow: 0 0 30px rgba(200,169,110,0.2);
+    background: rgba(200,169,110,0.08);
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 16px;
+    font-weight: 600; color: var(--cream); margin-bottom: 8px;
+  }
+  .step-desc { font-size: 11px; color: rgba(245,240,232,0.4); line-height: 1.6; }
+
+  /* INTEGRATIONS */
+  .integrations-section { padding: 100px 0; }
+  .integrations-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+  .integrations-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: var(--border); margin-top: 60px;
+  }
+  .integration-card {
+    background: var(--ink); padding: 48px 40px;
+    transition: background 0.3s; position: relative; overflow: hidden;
+  }
+  .integration-card:hover { background: rgba(200,169,110,0.04); }
+  .integration-logo {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 24px;
+  }
+  .integration-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px;
+    font-weight: 600; color: var(--cream); margin-bottom: 10px;
+  }
+  .integration-desc { font-size: 13px; color: rgba(245,240,232,0.4); line-height: 1.7; }
+  .integration-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 20px; font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: #6bbd7a;
+  }
+  .integration-status::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: #6bbd7a; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* DASHBOARD PREVIEW */
+  .dashboard-section { padding: 100px 0; background: #060606; }
+  .dashboard-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+  .dashboard-preview {
+    margin-top: 60px; border: 1px solid var(--border);
+    background: #0d0d0d; border-radius: 2px; overflow: hidden;
+  }
+  .db-topbar {
+    padding: 16px 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(255,255,255,0.02);
+  }
+  .db-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .db-title { flex: 1; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,240,232,0.3); text-align: center; }
+  .db-body { display: grid; grid-template-columns: 220px 1fr; min-height: 560px; }
+  .db-sidebar { border-right: 1px solid var(--border); padding: 32px 20px; }
+  .db-nav-item {
+    padding: 12px 16px; border-radius: 2px; margin-bottom: 4px;
+    font-size: 12px; color: rgba(245,240,232,0.4);
+    display: flex; align-items: center; gap: 12px;
+    transition: all 0.3s; cursor: none;
+  }
+  .db-nav-item:hover, .db-nav-item.active {
+    background: rgba(200,169,110,0.08); color: var(--warm);
+  }
+  .db-main { padding: 32px; }
+  .db-welcome { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 32px; }
+  .db-metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px;
+  }
+  .db-metric {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    padding: 20px; border-radius: 2px;
+  }
+  .db-metric-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.3); margin-bottom: 8px; }
+  .db-metric-val { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--cream); }
+  .db-metric-change { font-size: 11px; color: #6bbd7a; margin-top: 4px; }
+  .db-content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .db-panel {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border); padding: 20px;
+  }
+  .db-panel-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--warm); margin-bottom: 16px; }
+  .db-list-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid rgba(200,169,110,0.06); font-size: 12px;
+    color: rgba(245,240,232,0.6);
+  }
+  .db-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(200,169,110,0.2); display: flex; align-items: center;
+    justify-content: center; font-size: 11px; color: var(--warm); flex-shrink: 0;
+  }
+  .db-bar-container { display: flex; flex-direction: column; gap: 12px; }
+  .db-bar-row { display: flex; align-items: center; gap: 12px; }
+  .db-bar-label { font-size: 11px; color: rgba(245,240,232,0.4); width: 80px; }
+  .db-bar-track { flex: 1; height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; }
+  .db-bar-fill { height: 100%; background: var(--warm); border-radius: 2px; }
+  .db-bar-val { font-size: 11px; color: rgba(245,240,232,0.4); width: 40px; text-align: right; }
+
+  /* PRICING */
+  .pricing-section { padding: 100px 0; }
+  .pricing-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; background: var(--border); }
+  .pricing-card {
+    background: var(--ink); padding: 48px 40px; position: relative;
+    transition: background 0.3s;
+  }
+  .pricing-card.featured {
+    background: rgba(200,169,110,0.06);
+  }
+  .pricing-badge {
+    position: absolute; top: -1px; right: 40px;
+    background: var(--warm); color: var(--ink);
+    padding: 6px 16px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .pricing-tier {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--warm); margin-bottom: 16px;
+  }
+  .pricing-price {
+    font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300;
+    color: var(--cream); line-height: 1; margin-bottom: 8px;
+  }
+  .pricing-price sup { font-size: 24px; vertical-align: top; margin-top: 12px; display: inline-block; }
+  .pricing-period { font-size: 13px; color: rgba(245,240,232,0.35); margin-bottom: 32px; }
+  .pricing-features { list-style: none; margin-bottom: 40px; }
+  .pricing-features li {
+    padding: 10px 0; border-bottom: 1px solid rgba(200,169,110,0.08);
+    font-size: 13px; color: rgba(245,240,232,0.55);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pricing-features li::before { content: '→'; color: var(--warm); font-size: 12px; }
+  .pricing-cta {
+    display: block; width: 100%; padding: 16px;
+    text-align: center; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif; border: 1px solid var(--warm);
+    color: var(--warm); text-decoration: none; transition: all 0.3s; cursor: none;
+  }
+  .pricing-cta:hover, .pricing-card.featured .pricing-cta {
+    background: var(--warm); color: var(--ink);
+  }
+
+  /* ONBOARDING FORM */
+  .onboarding-section { padding: 100px 0; background: #060606; }
+  .onboarding-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+  .onboarding-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; margin-top: 60px; }
+  .form-group { margin-bottom: 28px; }
+  .form-label {
+    display: block; font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--warm); margin-bottom: 10px;
+  }
+  .form-input {
+    width: 100%; padding: 16px 0; background: transparent;
+    border: none; border-bottom: 1px solid rgba(200,169,110,0.2);
+    color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 15px;
+    transition: border-color 0.3s; outline: none; cursor: none;
+  }
+  .form-input:focus { border-bottom-color: var(--warm); }
+  .form-input::placeholder { color: rgba(245,240,232,0.2); }
+  .form-select {
+    width: 100%; padding: 16px 0; background: transparent;
+    border: none; border-bottom: 1px solid rgba(200,169,110,0.2);
+    color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 15px;
+    outline: none; cursor: none; appearance: none;
+  }
+  .form-select option { background: #1a1a1a; }
+  .form-submit {
+    width: 100%; padding: 20px; background: var(--warm); color: var(--ink);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase; border: none;
+    cursor: none; transition: all 0.3s; margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--gold); }
+
+  /* TESTIMONIALS */
+  .testimonials-section { padding: 100px 0; }
+  .testimonials-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; background: var(--border); }
+  .testimonial-card {
+    background: var(--ink); padding: 48px 40px;
+    transition: background 0.3s;
+  }
+  .testimonial-card:hover { background: rgba(200,169,110,0.04); }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif; font-size: 64px;
+    color: var(--warm); line-height: 0.8; margin-bottom: 24px;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 18px;
+    font-weight: 300; font-style: italic;
+    color: rgba(245,240,232,0.75); line-height: 1.6; margin-bottom: 32px;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 16px; }
+  .t-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(200,169,110,0.15); display: flex; align-items: center;
+    justify-content: center; font-size: 16px;
+  }
+  .t-name { font-size: 14px; color: var(--cream); margin-bottom: 2px; }
+  .t-role { font-size: 11px; color: rgba(245,240,232,0.35); letter-spacing: 1px; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 80px 60px 40px; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand { }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 4px; color: var(--warm); margin-bottom: 16px; }
+  .footer-tagline { font-size: 13px; color: rgba(245,240,232,0.35); line-height: 1.7; max-width: 280px; }
+  .footer-col-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--warm); margin-bottom: 24px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a { font-size: 13px; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 12px; color: rgba(245,240,232,0.25); }
+  .footer-legal { display: flex; gap: 32px; }
+  .footer-legal a { font-size: 12px; color: rgba(245,240,232,0.25); text-decoration: none; }
+
+  /* ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* MARQUEE */
+  .marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0; background: rgba(200,169,110,0.03); }
+  .marquee-track { display: flex; gap: 0; animation: marquee 20s linear infinite; white-space: nowrap; }
+  .marquee-item { padding: 0 40px; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: rgba(200,169,110,0.5); border-right: 1px solid var(--border); flex-shrink: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* MINI CHART SVG */
+  .chart-area { width: 100%; height: 80px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 20px 30px; }
+    .nav-links { display: none; }
+    section { padding: 80px 30px; }
+    .hero-content { grid-template-columns: 1fr; padding: 0 30px; }
+    .hero-visual { display: none; }
+    .plan-grid { grid-template-columns: repeat(2, 1fr); padding: 0 30px; }
+    .integrations-grid, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .features-wrap { grid-template-columns: 1fr; }
+    .feature-visual { display: none; }
+    .dashboard-inner, .workflow-inner, .integrations-inner, .pricing-inner, .onboarding-inner, .testimonials-inner { padding: 0 30px; }
+    .db-body { grid-template-columns: 1fr; }
+    .db-sidebar { display: none; }
+    .db-metrics { grid-template-columns: repeat(2, 1fr); }
+    .workflow-steps { grid-template-columns: repeat(2, 1fr); }
+    .onboarding-wrap { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>Space</span>Sync</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#integrations">Integrations</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#onboard">Join</a></li>
+  </ul>
+  <a class="nav-cta" href="#onboard">Designer Login</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag">The Future of Interior Design Operations</div>
+      <h1>Where <em>Design Meets</em> Intelligence</h1>
+      <p class="hero-sub">SpaceSync automates the entire client-designer relationship — from first consultation to final handover — so you can focus on what you do best: creating extraordinary spaces.</p>
+      <div class="hero-actions">
+        <a href="#onboard" class="btn-primary">Start Free Trial</a>
+        <a href="#workflow" class="btn-ghost">See How It Works</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- Main Project Card -->
+      <div class="hero-card card-main">
+        <div class="card-img-area">
+          <div class="card-img-decor"></div>
+          <svg class="room-sketch" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Floor perspective -->
+            <path d="M20 180 L110 140 L200 180 L200 220 L20 220 Z" fill="rgba(200,169,110,0.06)" stroke="rgba(200,169,110,0.3)" stroke-width="0.5"/>
+            <!-- Back wall -->
+            <path d="M20 180 L20 60 L200 60 L200 180" fill="rgba(200,169,110,0.03)" stroke="rgba(200,169,110,0.2)" stroke-width="0.5"/>
+            <!-- Window -->
+            <rect x="70" y="75" width="80" height="60" fill="rgba(200,169,110,0.08)" stroke="rgba(200,169,110,0.4)" stroke-width="0.8"/>
+            <line x1="110" y1="75" x2="110" y2="135" stroke="rgba(200,169,110,0.4)" stroke-width="0.5"/>
+            <line x1="70" y1="105" x2="150" y2="105" stroke="rgba(200,169,110,0.4)" stroke-width="0.5"/>
+            <!-- Sofa -->
+            <rect x="50" y="155" width="100" height="30" rx="4" fill="rgba(200,169,110,0.12)" stroke="rgba(200,169,110,0.4)" stroke-width="0.8"/>
+            <rect x="50" y="148" width="100" height="12" rx="3" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.4)" stroke-width="0.8"/>
+            <rect x="48" y="155" width="12" height="30" rx="3" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.3)" stroke-width="0.8"/>
+            <rect x="140" y="155" width="12" height="30" rx="3" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.3)" stroke-width="0.8"/>
+            <!-- Coffee table -->
+            <rect x="80" y="192" width="60" height="24" rx="2" fill="rgba(200,169,110,0.08)" stroke="rgba(200,169,110,0.3)" stroke-width="0.6"/>
+            <!-- Floor lamp -->
+            <line x1="170" y1="210" x2="170" y2="145" stroke="rgba(200,169,110,0.4)" stroke-width="0.8"/>
+            <ellipse cx="170" cy="143" rx="14" ry="5" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.4)" stroke-width="0.8"/>
+            <!-- Plant -->
+            <ellipse cx="32" cy="178" rx="12" ry="18" fill="rgba(107,189,122,0.12)" stroke="rgba(107,189,122,0.3)" stroke-width="0.6"/>
+            <rect x="29" y="192" width="6" height="10" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.3)" stroke-width="0.5"/>
+            <!-- Grid lines on floor -->
+            <line x1="20" y1="200" x2="200" y2="200" stroke="rgba(200,169,110,0.08)" stroke-width="0.5"/>
+            <!-- Light effect -->
+            <ellipse cx="110" cy="100" rx="40" ry="30" fill="rgba(255,240,200,0.04)"/>
+          </svg>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Sharma Residence — Mumbai</div>
+          <div class="card-sub">Phase 3 · Furniture Selection</div>
+        </div>
+      </div>
+
+      <!-- Stats Card -->
+      <div class="hero-card card-stats">
+        <div class="stat-label">Projects Active</div>
+        <div class="stat-value">24</div>
+        <div class="stat-desc">↑ 3 this month</div>
+      </div>
+
+      <!-- Activity Card -->
+      <div class="hero-card card-activity">
+        <div class="activity-header">Live Activity</div>
+        <div class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-text">Bill scanned & logged — ₹48,000 sofa payment</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot gold"></div>
+          <div class="activity-text">Floor plan saved → 2D/3D rendering queued</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot blue"></div>
+          <div class="activity-text">WhatsApp group created — Gupta Project</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-text">Reel published to Instagram · 2.4k views</div>
+        </div>
+      </div>
+
+      <!-- Floating Badges -->
+      <div class="float-badge badge-1">✦ AI Powered</div>
+      <div class="float-badge badge-2">⚡ Auto-Sync</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">WhatsApp Integration</span>
+    <span class="marquee-item">Google Drive Sync</span>
+    <span class="marquee-item">AI Bill Scanning</span>
+    <span class="marquee-item">Auto Floor Plan Rendering</span>
+    <span class="marquee-item">Social Media Publishing</span>
+    <span class="marquee-item">Portfolio Generation</span>
+    <span class="marquee-item">Real-Time Accounting</span>
+    <span class="marquee-item">Client Management</span>
+    <span class="marquee-item">WhatsApp Integration</span>
+    <span class="marquee-item">Google Drive Sync</span>
+    <span class="marquee-item">AI Bill Scanning</span>
+    <span class="marquee-item">Auto Floor Plan Rendering</span>
+    <span class="marquee-item">Social Media Publishing</span>
+    <span class="marquee-item">Portfolio Generation</span>
+    <span class="marquee-item">Real-Time Accounting</span>
+    <span class="marquee-item">Client Management</span>
+  </div>
+</div>
+
+<!-- PLAN / ARCHITECTURE -->
+<div class="plan-section">
+  <div class="plan-header reveal">
+    <div class="section-label" style="justify-content:center; max-width:200px; margin:0 auto 20px;">The Architecture</div>
+    <h2>Built on <em>20 Years</em><br>of Design Experience</h2>
+    <p style="margin-top:20px;font-size:15px;color:rgba(245,240,232,0.4);max-width:560px;margin-left:auto;margin-right:auto;line-height:1.8;">Every feature was designed from the ground up to solve the real pain points interior designers face every single day.</p>
+  </div>
+  <div class="plan-grid">
+    <div class="plan-card reveal">
+      <div class="plan-number">01</div>
+      <span class="plan-icon">📋</span>
+      <div class="plan-title">Intelligent Client Intake</div>
+      <div class="plan-desc">Client submits form → auto-creates WhatsApp group + Google Sheet entry + Drive folder. Zero manual setup. The moment a lead arrives, the entire project infrastructure is ready.</div>
+      <span class="plan-tag">Automation</span>
+    </div>
+    <div class="plan-card reveal reveal-delay-1">
+      <div class="plan-number">02</div>
+      <span class="plan-icon">📁</span>
+      <div class="plan-title">Smart File Architecture</div>
+      <div class="plan-desc">Auto-generates structured Google Drive + Photos folders: Floor Layout, Selections, Furniture, Progress, Final Handover. Photos posted to WhatsApp are classified by AI and filed automatically.</div>
+      <span class="plan-tag">Organisation</span>
+    </div>
+    <div class="plan-card reveal reveal-delay-2">
+      <div class="plan-number">03</div>
+      <span class="plan-icon">💰</span>
+      <div class="plan-title">Automated Accounting</div>
+      <div class="plan-desc">Every bill or cheque photo in WhatsApp is OCR-scanned, data extracted, and an entry logged to the project account sheet. Real-time spend tracking with graphical dashboards.</div>
+      <span class="plan-tag">Finance</span>
+    </div>
+    <div class="plan-card reveal reveal-delay-3">
+      <div class="plan-number">04</div>
+      <span class="plan-icon">🏠</span>
+      <div class="plan-title">Floor Plan Intelligence</div>
+      <div class="plan-desc">Share a floor plan → AI generates 2D & 3D renders → designer reviews & edits → client receives polished visuals. The entire design iteration loop, automated.</div>
+      <span class="plan-tag">Design AI</span>
+    </div>
+    <div class="plan-card reveal">
+      <div class="plan-number">05</div>
+      <span class="plan-icon">📸</span>
+      <div class="plan-title">Portfolio Auto-Generation</div>
+      <div class="plan-desc">Final handover photos → AI descriptions → professionally formatted PDF portfolio. Magazine-ready presentation generated in minutes, not days. Submit for awards & editorial features.</div>
+      <span class="plan-tag">Publishing</span>
+    </div>
+    <div class="plan-card reveal reveal-delay-1">
+      <div class="plan-number">06</div>
+      <span class="plan-icon">📱</span>
+      <div class="plan-title">Social Media Engine</div>
+      <div class="plan-desc">Automatically creates Instagram Reels & Facebook posts from project photos. AI-generated captions, hashtag optimisation, scheduled publishing. Your social presence on autopilot.</div>
+      <span class="plan-tag">Growth</span>
+    </div>
+    <div class="plan-card reveal reveal-delay-2">
+      <div class="plan-number">07</div>
+      <span class="plan-icon">📊</span>
+      <div class="plan-title">Business Intelligence</div>
+      <div class="plan-desc">Pull total project cost, category breakdowns, payment status, profit margins. Visual charts or export-ready reports. Know your numbers at a glance, any time.</div>
+      <span class="plan-tag">Analytics</span>
+    </div>
+    <div class="plan-card reveal reveal-delay-3">
+      <div class="plan-number">08</div>
+      <span class="plan-icon">🔔</span>
+      <div class="plan-title">Milestone & Deadline Alerts</div>
+      <div class="plan-desc">Set project phases, approval deadlines, delivery dates. Automated WhatsApp + email reminders to clients. Never miss a follow-up. Never lose a timeline again.</div>
+      <span class="plan-tag">Added Feature</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">Platform Features</div>
+  <h2>Everything a <em>Modern Designer</em><br>Needs to Scale</h2>
+  <div class="features-wrap">
+    <div class="feature-list">
+      <div class="feature-item reveal">
+        <div class="feature-num">→</div>
+        <div>
+          <div class="feature-title">WhatsApp Command Centre</div>
+          <div class="feature-desc">Every project gets a dedicated WhatsApp group. Our bot monitors all messages, classifies content, and triggers the right automation — filing photos, logging payments, updating the team.</div>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">→</div>
+        <div>
+          <div class="feature-title">OCR Bill & Payment Scanning</div>
+          <div class="feature-desc">Snap a photo of any bill, receipt, or cheque. Our AI extracts vendor name, amount, date, and category — automatically populating your project account sheet with zero data entry.</div>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">→</div>
+        <div>
+          <div class="feature-title">AI Photo Classification</div>
+          <div class="feature-desc">Photos shared in the group are automatically tagged: furniture, tiles, fabrics, progress shots, site visits. Filed into the correct folder in Google Photos and Drive.</div>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">→</div>
+        <div>
+          <div class="feature-title">2D & 3D Rendering Pipeline</div>
+          <div class="feature-desc">Upload a rough floor plan sketch and SpaceSync produces clean 2D layouts and photorealistic 3D renders for client approval. Built-in version control for revision tracking.</div>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">→</div>
+        <div>
+          <div class="feature-title">Magazine Portfolio Generator</div>
+          <div class="feature-desc">Final handover photos are transformed into a layout-ready PDF with AI-generated room descriptions, design notes, and your studio branding. Ready to send to Architectural Digest, Elle Decor, and more.</div>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">→</div>
+        <div>
+          <div class="feature-title">Client Approval Workflows</div>
+          <div class="feature-desc">Send mood boards, material selections, and renderings for client sign-off. Digital approval with timestamp. No more chasing WhatsApp threads for a simple yes.</div>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">→</div>
+        <div>
+          <div class="feature-title">Vendor & Procurement Tracker</div>
+          <div class="feature-desc">Maintain a database of your preferred vendors, track orders, delivery timelines, and payment status — all linked to the project account sheet.</div>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-num">→</div>
+        <div>
+          <div class="feature-title">Moodboard Builder</div>
+          <div class="feature-desc">Drag and drop images from your inspiration library, supplier catalogues, and client uploads to create stunning moodboards — shareable directly via WhatsApp with one click.</div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-visual reveal">
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--warm);margin-bottom:24px;">Project Health</div>
+        <svg viewBox="0 0 200 200" style="width:180px;height:180px;">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(200,169,110,0.1)" stroke-width="12"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="var(--warm)" stroke-width="12"
+            stroke-dasharray="502" stroke-dashoffset="126" stroke-linecap="round"
+            transform="rotate(-90 100 100)" style="transition: stroke-dashoffset 1s ease;"/>
+          <text x="100" y="95" text-anchor="middle" font-family="Cormorant Garamond" font-size="32" fill="#f5f0e8">75%</text>
+          <text x="100" y="115" text-anchor="middle" font-family="DM Sans" font-size="10" fill="rgba(245,240,232,0.4)" letter-spacing="2">Complete</text>
+        </svg>
+        <div style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 20px;">
+          <div style="text-align:left;">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-bottom:4px;">Budget Used</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);">₹18.4L</div>
+          </div>
+          <div style="text-align:left;">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-bottom:4px;">Timeline</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);">42 days</div>
+          </div>
+          <div style="text-align:left;">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-bottom:4px;">Photos Filed</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);">284</div>
+          </div>
+          <div style="text-align:left;">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-bottom:4px;">Bills Scanned</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);">67</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<div class="workflow-section" id="workflow">
+  <div class="workflow-inner">
+    <div class="section-label reveal">The Workflow</div>
+    <h2 class="reveal">From Lead to <em>Legacy</em><br>in One Platform</h2>
+    <div class="workflow-steps">
+      <div class="workflow-step reveal">
+        <div class="step-circle">📥</div>
+        <div class="step-title">Client Submits</div>
+        <div class="step-desc">Name, number & site details captured via your branded intake form</div>
+      </div>
+      <div class="workflow-step reveal reveal-delay-1">
+        <div class="step-circle">⚡</div>
+        <div class="step-title">Instant Setup</div>
+        <div class="step-desc">WhatsApp group + Drive folders + Sheet row created automatically in seconds</div>
+      </div>
+      <div class="workflow-step reveal reveal-delay-2">
+        <div class="step-circle">🤖</div>
+        <div class="step-title">AI Monitors</div>
+        <div class="step-desc">Every message, photo & document in the group is processed and organised by AI</div>
+      </div>
+      <div class="workflow-step reveal reveal-delay-3">
+        <div class="step-circle">✅</div>
+        <div class="step-title">Design & Approval</div>
+        <div class="step-desc">Floor plans rendered, selections approved, progress tracked — all within the platform</div>
+      </div>
+      <div class="workflow-step reveal reveal-delay-3">
+        <div class="step-circle">🏆</div>
+        <div class="step-title">Handover & Publish</div>
+        <div class="step-desc">Portfolio PDF generated, reels published, accounts closed — your legacy documented</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD PREVIEW -->
+<div class="dashboard-section">
+  <div class="dashboard-inner">
+    <div class="section-label reveal">Designer Dashboard</div>
+    <h2 class="reveal">Your <em>Command Centre</em></h2>
+    <div class="dashboard-preview reveal">
+      <div class="db-topbar">
+        <div class="db-dot" style="background:#ff5f57;"></div>
+        <div class="db-dot" style="background:#ffbd2e;"></div>
+        <div class="db-dot" style="background:#28c840;"></div>
+        <div class="db-title">SpaceSync — Designer Dashboard</div>
+      </div>
+      <div class="db-body">
+        <div class="db-sidebar">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--warm);margin-bottom:32px;">SpaceSync</div>
+          <div class="db-nav-item active">🏠 Overview</div>
+          <div class="db-nav-item">👥 Clients</div>
+          <div class="db-nav-item">📁 Projects</div>
+          <div class="db-nav-item">💬 WhatsApp</div>
+          <div class="db-nav-item">💰 Accounting</div>
+          <div class="db-nav-item">📸 Media</div>
+          <div class="db-nav-item">🖼️ Renders</div>
+          <div class="db-nav-item">📱 Social</div>
+          <div class="db-nav-item">📊 Analytics</div>
+          <div class="db-nav-item">⚙️ Settings</div>
+        </div>
+        <div class="db-main">
+          <div class="db-welcome">Good morning, <em style="color:var(--warm);">Priya</em> ✦</div>
+          <div class="db-metrics">
+            <div class="db-metric">
+              <div class="db-metric-label">Active Projects</div>
+              <div class="db-metric-val">12</div>
+              <div class="db-metric-change">↑ 2 new this week</div>
+            </div>
+            <div class="db-metric">
+              <div class="db-metric-label">Revenue (MTD)</div>
+              <div class="db-metric-val">₹8.2L</div>
+              <div class="db-metric-change">↑ 18% vs last month</div>
+            </div>
+            <div class="db-metric">
+              <div class="db-metric-label">Photos Filed</div>
+              <div class="db-metric-val">1,284</div>
+              <div class="db-metric-change" style="color:var(--warm);">Auto-organised</div>
+            </div>
+            <div class="db-metric">
+              <div class="db-metric-label">Bills Scanned</div>
+              <div class="db-metric-val">342</div>
+              <div class="db-metric-change">₹2.4Cr tracked</div>
+            </div>
+          </div>
+          <div class="db-content-grid">
+            <div class="db-panel">
+              <div class="db-panel-title">Recent Clients</div>
+              <div class="db-list-item"><div class="db-avatar">S</div><div><div>Sharma Residence</div><div style="font-size:10px;color:rgba(245,240,232,0.3);">Phase 3 · Furniture</div></div><div style="margin-left:auto;font-size:10px;color:#6bbd7a;">Active</div></div>
+              <div class="db-list-item"><div class="db-avatar">G</div><div><div>Gupta Villa</div><div style="font-size:10px;color:rgba(245,240,232,0.3);">Phase 1 · Design</div></div><div style="margin-left:auto;font-size:10px;color:var(--warm);">Review</div></div>
+              <div class="db-list-item"><div class="db-avatar">M</div><div><div>Mehta Apartment</div><div style="font-size:10px;color:rgba(245,240,232,0.3);">Handover</div></div><div style="margin-left:auto;font-size:10px;color:#6bbd7a;">Done</div></div>
+              <div class="db-list-item"><div class="db-avatar">K</div><div><div>Khan Office</div><div style="font-size:10px;color:rgba(245,240,232,0.3);">Phase 2 · Execution</div></div><div style="margin-left:auto;font-size:10px;color:#6bbd7a;">Active</div></div>
+            </div>
+            <div class="db-panel">
+              <div class="db-panel-title">Budget Allocation by Category</div>
+              <div class="db-bar-container">
+                <div class="db-bar-row"><div class="db-bar-label">Furniture</div><div class="db-bar-track"><div class="db-bar-fill" style="width:72%;"></div></div><div class="db-bar-val">72%</div></div>
+                <div class="db-bar-row"><div class="db-bar-label">Flooring</div><div class="db-bar-track"><div class="db-bar-fill" style="width:58%;background:#6ba3bd;"></div></div><div class="db-bar-val">58%</div></div>
+                <div class="db-bar-row"><div class="db-bar-label">Lighting</div><div class="db-bar-track"><div class="db-bar-fill" style="width:45%;background:#6bbd7a;"></div></div><div class="db-bar-val">45%</div></div>
+                <div class="db-bar-row"><div class="db-bar-label">Fabric</div><div class="db-bar-track"><div class="db-bar-fill" style="width:33%;"></div></div><div class="db-bar-val">33%</div></div>
+                <div class="db-bar-row"><div class="db-bar-label">Labour</div><div class="db-bar-track"><div class="db-bar-fill" style="width:80%;background:#bd6b6b;"></div></div><div class="db-bar-val">80%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTEGRATIONS -->
+<div class="integrations-section" id="integrations">
+  <div class="integrations-inner">
+    <div class="section-label reveal">Integrations</div>
+    <h2 class="reveal">Connects With <em>Everything</em><br>You Already Use</h2>
+    <div class="integrations-grid">
+      <div class="integration-card reveal">
+        <div class="integration-logo" style="background:rgba(37,211,102,0.1);">💬</div>
+        <div class="integration-name">WhatsApp Business</div>
+        <div class="integration-desc">Auto-create groups, monitor messages, classify media, send reminders, and manage client communication — all from SpaceSync.</div>
+        <div class="integration-status">Connected & Live</div>
+      </div>
+      <div class="integration-card reveal reveal-delay-1">
+        <div class="integration-logo" style="background:rgba(66,133,244,0.1);">📊</div>
+        <div class="integration-name">Google Sheets</div>
+        <div class="integration-desc">Master client database, project account sheets, and financial tracking — all auto-populated. Your single source of truth.</div>
+        <div class="integration-status">Connected & Live</div>
+      </div>
+      <div class="integration-card reveal reveal-delay-2">
+        <div class="integration-logo" style="background:rgba(66,133,244,0.08);">📁</div>
+        <div class="integration-name">Google Drive</div>
+        <div class="integration-desc">Structured folder architecture created per client. Documents, renderings, contracts — organised and shared automatically.</div>
+        <div class="integration-status">Connected & Live</div>
+      </div>
+      <div class="integration-card reveal">
+        <div class="integration-logo" style="background:rgba(66,133,244,0.06);">🖼️</div>
+        <div class="integration-name">Google Photos</div>
+        <div class="integration-desc">AI-classified project photos stored in categorised albums. Floor layouts, selections, furniture, progress — all auto-filed.</div>
+        <div class="integration-status">Connected & Live</div>
+      </div>
+      <div class="integration-card reveal reveal-delay-1">
+        <div class="integration-logo" style="background:rgba(225,48,108,0.1);">📸</div>
+        <div class="integration-name">Instagram</div>
+        <div class="integration-desc">Auto-generate and schedule Reels from your project photography. AI-written captions with branded hashtags. Grow your following on autopilot.</div>
+        <div class="integration-status">Connected & Live</div>
+      </div>
+      <div class="integration-card reveal reveal-delay-2">
+        <div class="integration-logo" style="background:rgba(24,119,242,0.1);">👥</div>
+        <div class="integration-name">Facebook</div>
+        <div class="integration-desc">Publish project stories, before & after reveals, and portfolio highlights. Drive enquiries from your existing Facebook following.</div>
+        <div class="integration-status">Connected & Live</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label reveal">Pricing</div>
+    <h2 class="reveal">Transparent Plans for<br><em>Every Studio Size</em></h2>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-price"><sup>₹</sup>4,999</div>
+        <div class="pricing-period">per month · up to 5 active projects</div>
+        <ul class="pricing-features">
+          <li>Client intake form & auto-setup</li>
+          <li>WhatsApp group automation</li>
+          <li>Google Drive & Sheets sync</li>
+          <li>OCR bill scanning</li>
+          <li>Basic accounting dashboard</li>
+          <li>5 social media posts/month</li>
+        </ul>
+        <a href="#onboard" class="pricing-cta">Get Started</a>
+      </div>
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Studio</div>
+        <div class="pricing-price"><sup>₹</sup>9,999</div>
+        <div class="pricing-period">per month · up to 20 active projects</div>
+        <ul class="pricing-features">
+          <li>Everything in Starter</li>
+          <li>AI photo classification</li>
+          <li>2D & 3D floor plan rendering</li>
+          <li>Portfolio PDF generation</li>
+          <li>Unlimited social media reels</li>
+          <li>Client approval workflows</li>
+          <li>Vendor & procurement tracker</li>
+          <li>Moodboard builder</li>
+        </ul>
+        <a href="#onboard" class="pricing-cta">Start Free Trial</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-2">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-price"><sup>₹</sup>Custom</div>
+        <div class="pricing-period">for large studios & franchises</div>
+        <ul class="pricing-features">
+          <li>Everything in Studio</li>
+          <li>Unlimited projects</li>
+          <li>Multi-designer team accounts</li>
+          <li>Custom branding & white-label</li>
+          <li>Dedicated account manager</li>
+          <li>API access</li>
+          <li>Priority support</li>
+          <li>Custom integrations</li>
+        </ul>
+        <a href="#onboard" class="pricing-cta">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-section">
+  <div class="testimonials-inner">
+    <div class="section-label reveal">From Designers</div>
+    <h2 class="reveal">Trusted by <em>Studios</em><br>Across India</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">I used to spend 2 hours a day just organising WhatsApp photos and updating spreadsheets. SpaceSync gave me those hours back. Now I have 18 active projects and I feel less stressed than when I had 6.</div>
+        <div class="testimonial-author">
+          <div class="t-avatar">🎨</div>
+          <div>
+            <div class="t-name">Priya Nair</div>
+            <div class="t-role">Principal Designer · Studio Priya, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">The portfolio PDF feature alone is worth the subscription. We sent our first AI-generated portfolio to Elle Decor India and they featured two of our projects within a month. Incredible tool.</div>
+        <div class="testimonial-author">
+          <div class="t-avatar">🏡</div>
+          <div>
+            <div class="t-name">Rahul Mehta</div>
+            <div class="t-role">Founder · The Form Lab, Bangalore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Our clients are now getting WhatsApp updates automatically, their photos are filed before we even remember to do it, and our Instagram has grown 400% without us posting manually. This is the future.</div>
+        <div class="testimonial-author">
+          <div class="t-avatar">✨</div>
+          <div>
+            <div class="t-name">Ananya Kapoor</div>
+            <div class="t-role">Creative Director · Ananya Interiors, Delhi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING FORM -->
+<div class="onboarding-section" id="onboard">
+  <div class="onboarding-inner">
+    <div class="section-label reveal">Get Started</div>
+    <div class="onboarding-wrap">
+      <div class="reveal">
+        <h2>Join the <em>Future</em><br>of Interior Design</h2>
+        <p style="margin-top:24px;font-size:15px;color:rgba(245,240,232,0.4);line-height:1.8;max-width:440px;">Onboard in under 10 minutes. Connect your WhatsApp, Google Workspace, and social accounts. Start automating your studio today.</p>
+        <div style="margin-top:48px;display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;align-items:flex-start;gap:16px;">
+            <div style="width:32px;height:32px;border:1px solid var(--warm);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--warm);flex-shrink:0;">01</div>
+            <div><div style="font-size:14px;color:var(--cream);margin-bottom:4px;">Create your designer account</div><div style="font-size:12px;color:rgba(245,240,232,0.35);">Free 14-day trial, no credit card required</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:16px;">
+            <div style="width:32px;height:32px;border:1px solid var(--warm);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--warm);flex-shrink:0;">02</div>
+            <div><div style="font-size:14px;color:var(--cream);margin-bottom:4px;">Connect your integrations</div><div style="font-size:12px;color:rgba(245,240,232,0.35);">WhatsApp, Google, Instagram — 2 mins each</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:16px;">
+            <div style="width:32px;height:32px;border:1px solid var(--warm);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--warm);flex-shrink:0;">03</div>
+            <div><div style="font-size:14px;color:var(--cream);margin-bottom:4px;">Add your first client</div><div style="font-size:12px;color:rgba(245,240,232,0.35);">Share your intake form — everything else is automated</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div style="border:1px solid var(--border);padding:48px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--cream);margin-bottom:8px;">Start Free Trial</div>
+          <div style="font-size:12px;color:rgba(245,240,232,0.3);margin-bottom:40px;letter-spacing:1px;">14 days free · No credit card · Cancel anytime</div>
+          <div class="form-group">
+            <label class="form-label">Your Full Name</label>
+            <input class="form-input" type="text" placeholder="Priya Nair">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Studio / Company Name</label>
+            <input class="form-input" type="text" placeholder="Studio Priya">
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp Number</label>
+            <input class="form-input" type="tel" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="priya@studiopriya.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Studio Size</label>
+            <select class="form-select">
+              <option value="">Select...</option>
+              <option>Solo Designer (1)</option>
+              <option>Small Studio (2–5)</option>
+              <option>Mid Studio (6–15)</option>
+              <option>Large Studio (15+)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input class="form-input" type="text" placeholder="Mumbai">
+          </div>
+          <button class="form-submit" onclick="handleSignup(this)">Create My Account →</button>
+          <div style="margin-top:16px;font-size:11px;color:rgba(245,240,232,0.2);text-align:center;line-height:1.6;">By signing up you agree to our Terms of Service and Privacy Policy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">SpaceSync</div>
+      <div class="footer-tagline">The end-to-end operating system for modern interior design studios. From first client touchpoint to award-winning portfolio.</div>
+      <div style="margin-top:32px;display:flex;gap:16px;">
+        <div style="width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:none;transition:border-color 0.3s;" onmouseover="this.style.borderColor='var(--warm)'" onmouseout="this.style.borderColor='var(--border)'">📸</div>
+        <div style="width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:none;transition:border-color 0.3s;" onmouseover="this.style.borderColor='var(--warm)'" onmouseout="this.style.borderColor='var(--border)'">👥</div>
+        <div style="width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:none;transition:border-color 0.3s;" onmouseover="this.style.borderColor='var(--warm)'" onmouseout="this.style.borderColor='var(--border)'">💬</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <ul class="footer-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#workflow">How It Works</a></li>
+        <li><a href="#integrations">Integrations</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Designers</div>
+      <ul class="footer-links">
+        <li><a href="#">Success Stories</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Webinars</a></li>
+        <li><a href="#">Referral Program</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">API Docs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 SpaceSync Technologies Pvt. Ltd. · Crafted with ✦ in India</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+  function animRing() { rx += (mx-rx)*0.12; ry += (my-ry)*0.12; ring.style.left = rx+'px'; ring.style.top = ry+'px'; requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a,button,.plan-card,.feature-item,.integration-card,.pricing-card,.testimonial-card,.db-nav-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '60px'; ring.style.height = '60px'; ring.style.borderColor = 'rgba(200,169,110,0.8)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '40px'; ring.style.height = '40px'; ring.style.borderColor = 'rgba(200,169,110,0.5)'; });
+  });
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FORM SUBMIT
+  function handleSignup(btn) {
+    btn.textContent = '⟳ Setting Up Your Studio...';
+    btn.style.opacity = '0.7';
+    setTimeout(() => {
+      btn.textContent = '✦ Account Created! Check Your WhatsApp';
+      btn.style.background = '#6bbd7a';
+      btn.style.opacity = '1';
+    }, 2000);
+  }
+
+  // NAV SCROLL EFFECT
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if(window.scrollY > 80) {
+      nav.style.background = 'rgba(10,10,10,0.98)';
+      nav.style.backdropFilter = 'blur(20px)';
+      nav.style.borderBottom = '1px solid rgba(200,169,110,0.1)';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(10,10,10,0.95), transparent)';
+      nav.style.borderBottom = 'none';
+    }
+  });
+
+  // COUNTER ANIMATION
+  function animateValue(el, start, end, duration, prefix='', suffix='') {
+    let startTime = null;
+    function update(timestamp) {
+      if(!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const val = Math.floor(progress * (end - start) + start);
+      el.textContent = prefix + val.toLocaleString('en-IN') + suffix;
+      if(progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        const counters = e.target.querySelectorAll('.db-metric-val');
+        counters.forEach(c => {
+          const text = c.textContent;
+          if(text.includes('₹')) return;
+          if(text.includes(',')) { const n = parseInt(text.replace(/,/g,'')); animateValue(c, 0, n, 1200); }
+          else if(!isNaN(parseInt(text))) { animateValue(c, 0, parseInt(text), 1000); }
+        });
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.db-metrics').forEach(el => counterObs.observe(el));
+</script>
+</body>
+</html>
